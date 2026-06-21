@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Logs — Spirit Detected</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M3 18 A10 10 0 0 1 23 18" fill="none" stroke="#3d473e" stroke-width="2"/>
+        <line x1="13" y1="18" x2="13" y2="6" stroke="#4dffac" stroke-width="2" stroke-linecap="round" transform="rotate(25 13 18)"/>
+        <circle cx="13" cy="18" r="2" fill="#4dffac"/>
+      </svg>
+      <span class="brand-text">SPIRIT DETECTED<small>FIELD INSTRUMENT CO.</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="dot"></span>HOME</a></li>
+      <li><a href="scanner.html"><span class="dot"></span>DETECTOR</a></li>
+      <li><a href="logs.html"><span class="dot"></span>CASE LOGS</a></li>
+      <li><a href="about.html"><span class="dot"></span>ABOUT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="section-tight">
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div>
+        <p class="eyebrow">ARCHIVE</p>
+        <h1 style="font-size:clamp(28px,4vw,40px);">Case Logs</h1>
+      </div>
+      <button class="btn btn-danger" id="clearBtn">Clear All</button>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div id="logGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:28px 22px;"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="eyebrow" style="justify-content:center;">NO RECORDS</p>
+        <h3>The archive is empty.</h3>
+        <p>Nothing's been filed yet. Run a scan and anything you log will show up here.</p>
+        <a class="btn btn-primary" href="scanner.html" style="margin-top:18px;">Go to Detector →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SPIRIT DETECTED — FIELD INSTRUMENT CO.</p>
+    <p>LOGS ARE STORED ONLY IN THIS BROWSER</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="logs.js"></script>
+</body>
+</html>

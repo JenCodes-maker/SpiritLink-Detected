@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Detector — Spirit Detected</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M3 18 A10 10 0 0 1 23 18" fill="none" stroke="#3d473e" stroke-width="2"/>
+        <line x1="13" y1="18" x2="13" y2="6" stroke="#4dffac" stroke-width="2" stroke-linecap="round" transform="rotate(25 13 18)"/>
+        <circle cx="13" cy="18" r="2" fill="#4dffac"/>
+      </svg>
+      <span class="brand-text">SPIRIT DETECTED<small>FIELD INSTRUMENT CO.</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="dot"></span>HOME</a></li>
+      <li><a href="scanner.html"><span class="dot"></span>DETECTOR</a></li>
+      <li><a href="logs.html"><span class="dot"></span>CASE LOGS</a></li>
+      <li><a href="about.html"><span class="dot"></span>ABOUT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="section-tight">
+    <div class="wrap">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+          <p class="eyebrow">LIVE INSTRUMENT</p>
+          <h1 style="font-size:clamp(28px,4vw,40px);">The Detector</h1>
+        </div>
+        <span class="status-badge idle" id="statusBadge"><span class="led"></span><span id="statusText">IDLE</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="scannerBody">
+    <div class="wrap scanner-grid">
+
+      <div class="panel rivets" style="padding:28px 26px 18px;">
+        <div class="gauge-wrap">
+          <div class="gauge" id="liveGauge">
+            <svg viewBox="0 0 300 170" aria-hidden="true">
+              <path class="gauge-track" d="M20,150 A130,130 0 0 1 280,150"/>
+              <g class="gauge-ticks"></g>
+              <g class="gauge-needle">
+                <line x1="150" y1="150" x2="150" y2="38" stroke-width="3" stroke-linecap="round" style="stroke:var(--phosphor)"/>
+                <circle cx="150" cy="150" r="7" class="gauge-cap"/>
+              </g>
+            </svg>
+          </div>
+          <p class="gauge-readout">FIELD READING &nbsp;<strong id="liveReading">00</strong>&nbsp; mG</p>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="scanBtn">Start Scan</button>
+          <button class="btn" id="soundBtn" aria-pressed="false">Sound: Off</button>
+        </div>
+
+        <div class="field" style="margin-top:22px;">
+          <label for="locationInput">Site / Room (optional)</label>
+          <input type="text" id="locationInput" placeholder="e.g. Upstairs hallway">
+        </div>
+      </div>
+
+      <div class="panel" style="padding:22px;">
+        <p class="eyebrow" style="margin-bottom:14px;">SENSOR LOG</p>
+        <div class="terminal" id="terminal" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight" id="contactSection" hidden>
+    <div class="wrap">
+      <p class="eyebrow">CONTACT EVENT</p>
+      <div class="case-card" id="contactCard" style="max-width:520px;">
+        <div class="cc-head">
+          <span>CASE #<span id="ccId"></span></span>
+          <span id="ccDate"></span>
+        </div>
+        <h3 id="ccName"></h3>
+        <p class="cc-meta" id="ccType"></p>
+        <p class="cc-meta" id="ccLocation"></p>
+        <span class="cc-level" id="ccLevel"></span>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button class="btn btn-primary" id="saveCaseBtn" style="background:var(--ink); border-color:var(--ink); color:var(--paper);">Save to Case Log</button>
+          <button class="btn" id="dismissCaseBtn" style="border-color:rgba(28,26,20,0.3); color:var(--ink-dim);">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SPIRIT DETECTED — FIELD INSTRUMENT CO.</p>
+    <p>READINGS ARE SIMULATED FOR ENTERTAINMENT</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="scanner.js"></script>
+</body>
+</html>

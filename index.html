@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👻 SpiritLink — Explore the Unknown. Detect Paranormal Signals.</title>
+<meta name="description" content="An EMF-style spirit detector. Run a scan, watch the needle, log what you find.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M3 18 A10 10 0 0 1 23 18" fill="none" stroke="#3d473e" stroke-width="2"/>
+        <line x1="13" y1="18" x2="13" y2="6" stroke="#4dffac" stroke-width="2" stroke-linecap="round" transform="rotate(25 13 18)"/>
+        <circle cx="13" cy="18" r="2" fill="#4dffac"/>
+      </svg>
+      <span class="brand-text">
+  SPIRITLINK
+  <small>EXPLORE THE UNKNOWN</small>
+</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="dot"></span>HOME</a></li>
+      <li><a href="scanner.html"><span class="dot"></span>DETECTOR</a></li>
+      <li><a href="logs.html"><span class="dot"></span>CASE LOGS</a></li>
+      <li><a href="about.html"><span class="dot"></span>ABOUT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">INTERACTIVE PARANORMAL EXPERIENCE</p>
+        <h1>Explore<br>Paranormal Activity<br>In Real Time.</h1>
+        <p class="lede" style="margin-top:18px;">
+          SpiritLink is an immersive paranormal simulation platform that allows users to explore mysterious energy readings, encounter supernatural events, and track paranormal activity in real time.
+        </p>
+        <div style="display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="scanner.html">Start Scanning →</a>
+          <a class="btn" href="about.html">Learn More</a>
+        </div>
+      </div>
+      <div class="panel rivets" style="padding:30px 26px 18px;">
+        <div class="gauge-wrap">
+          <div class="gauge" id="homeGauge">
+            <svg viewBox="0 0 300 170" aria-hidden="true">
+              <path class="gauge-track" d="M20,150 A130,130 0 0 1 280,150"/>
+              <g class="gauge-ticks"></g>
+              <g class="gauge-needle">
+                <line x1="150" y1="150" x2="150" y2="38" stroke="currentColor" class="gauge-cap-line" stroke-width="3" stroke-linecap="round" style="stroke:var(--phosphor)"/>
+                <circle cx="150" cy="150" r="7" class="gauge-cap"/>
+              </g>
+            </svg>
+          </div>
+          <p class="gauge-readout">ENERGY LEVEL &nbsp;<strong id="homeReading">06</strong>&nbsp; mG</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="eyebrow">FEATURES</p>
+      <h2>Powerful Paranormal Detection Features</h2>
+      <div class="instrument-grid" style="margin-top:32px;">
+        <div class="panel instrument-card">
+          <span class="num">01 / EMF</span>
+          <h3>Real-Time Scanner</h3>
+          <p>Monitor dynamic energy levels and detect unusual paranormal activity through a live scanning system.</p>
+        </div>
+        <div class="panel instrument-card">
+          <span class="num">02 / AUDIO</span>
+          <h3>Smart Audio Alerts</h3>
+          <p>Receive immersive sound effects and warning alerts whenever paranormal activity is detected.</p>
+        </div>
+        <div class="panel instrument-card">
+          <span class="num">03 / LOG</span>
+          <h3>Encounter Archive</h3>
+          <p>Save and review all paranormal encounters through a personal activity archive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="panel" style="padding:28px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">QUICK TIP</p>
+          <p style="color:var(--text); max-width:50ch;">Enable sound effects and start a live scan for the best experience. Every encounter is uniquely generated.</p>
+        </div>
+        <a class="btn" href="logs.html">View Case Logs →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SpiritLink © 2026 &nbsp;·&nbsp; FOR ENTERTAINMENT PURPOSES ONLY</p>
+    <p>Interactive Paranormal Simulation Platform</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const svg = document.querySelector('#homeGauge svg');
+  const gauge = Gauge.init(svg);
+  const readingEl = document.getElementById('homeReading');
+  function idleDrift() {
+    const v = 4 + Math.random() * 10;
+    gauge.setValue(v);
+    readingEl.textContent = v.toFixed(0).padStart(2, '0');
+    setTimeout(idleDrift, 1800 + Math.random() * 1400);
+  }
+  idleDrift();
+</script>
+</body>
+</html>
